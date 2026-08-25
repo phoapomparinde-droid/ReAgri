@@ -1,287 +1,380 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>คู่มือแปรรูปขยะเกษตรสร้างรายได้ (BCG)</title>
+  <title>คู่มือแปรรูปวัสดุเกษตรเชิงพื้นที่ (BCG)</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#15803d">
+  <meta name="theme-color" content="#556B2F">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sarabun', sans-serif; background-color: #F8F5F0; }
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-800 font-sans pb-16">
-  <!-- ส่วนหัว -->
-  <header class="bg-green-800 text-white p-5 shadow-lg text-center sticky top-0 z-50">
-    <h1 class="text-2xl font-black tracking-tight">🌱 ผู้ช่วยแปรรูปวัสดุเกษตรสร้างเงิน</h1>
-    <p class="text-sm text-green-100 mt-1">เลือกวัสดุที่คุณมีในแปลง เพื่อดูแนวทางสร้างมูลค่าเพิ่ม (BCG)</p>
+<body class="text-[#3A352F] pb-16">
+
+  <!-- Header: Earth Tone Olive Green -->
+  <header class="bg-[#556B2F] text-[#F8F5F0] p-5 shadow-md text-center sticky top-0 z-50">
+    <div class="max-w-2xl mx-auto flex items-center justify-between">
+      <div class="text-left">
+        <h1 class="text-xl font-bold tracking-wide">🌾 ศูนย์แนะนำการแปรรูปวัสดุเกษตร</h1>
+        <p class="text-xs text-[#D8E2DC] mt-0.5">เปลี่ยนเศษวัสดุเหลือทิ้งในแปลงเป็นผลิตภัณฑ์มูลค่าสูง (BCG Model)</p>
+      </div>
+      <span class="text-2xl">🌱</span>
+    </div>
   </header>
 
   <main class="max-w-2xl mx-auto p-4 space-y-6">
-    <!-- ขั้นตอนที่ 1: แตะเลือกวัสดุที่มี -->
-    <section class="bg-white rounded-2xl p-5 shadow border border-stone-200">
-      <div class="flex items-center space-x-2 mb-3">
-        <span class="bg-green-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">ขั้นที่ 1</span>
-        <h2 class="text-lg font-bold text-stone-900">ในสวน/แปลงของคุณ มีวัสดุอะไรบ้าง? (กดเลือกได้มากกว่า 1 อย่าง)</h2>
-      </div>
-      
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="wasteOptions">
-        <!-- ตัวเลือกวัสดุ -->
-        <button onclick="toggleWaste('straw', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">🌾</span>
-          <span class="font-bold text-sm">ฟางข้าว / ตอซัง</span>
-          <span class="text-xs text-stone-500">หลังฤดูเก็บเกี่ยว</span>
-        </button>
 
-        <button onclick="toggleWaste('durian', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">🍈</span>
-          <span class="font-bold text-sm">เปลือกทุเรียน / ผลหล่น</span>
-          <span class="text-xs text-stone-500">สวนทุเรียน, กิ่งก้าน</span>
-        </button>
-
-        <button onclick="toggleWaste('tea_coffee', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">☕</span>
-          <span class="font-bold text-sm">กากชา / กากกาแฟ</span>
-          <span class="text-xs text-stone-500">ร้านเครื่องดื่ม/ชุมชน</span>
-        </button>
-
-        <button onclick="toggleWaste('eggshell', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">🥚</span>
-          <span class="font-bold text-sm">เปลือกไข่</span>
-          <span class="text-xs text-stone-500">ครัวเรือน/ร้านอาหาร</span>
-        </button>
-
-        <button onclick="toggleWaste('sugarcane_corn', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">🌽</span>
-          <span class="font-bold text-sm">ใบอ้อย / ซังข้าวโพด</span>
-          <span class="text-xs text-stone-500">ไร่อ้อย, ไร่ข้าวโพด</span>
-        </button>
-
-        <button onclick="toggleWaste('leaves_branches', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
-          <span class="text-2xl mb-1">🍂</span>
-          <span class="font-bold text-sm">ใบไม้ / กิ่งไม้ตัดแต่ง</span>
-          <span class="text-xs text-stone-500">ใบตอง ใบสัก กิ่งเงาะ</span>
-        </button>
+    <!-- ส่วนเลือกวัสดุเกษตร -->
+    <section class="bg-[#FFFFFF] rounded-2xl p-5 shadow-sm border border-[#E6DFD5]">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="bg-[#B5835A] text-white text-xs font-bold px-2 py-0.5 rounded-full">ขั้นที่ 1</span>
+          <h2 class="text-base font-bold text-[#2E2B27]">เลือกวัสดุที่มีในพื้นที่ของคุณ:</h2>
+        </div>
+        <span class="text-xs text-[#8C8275]">(เลือกได้หลายอย่าง)</span>
       </div>
 
-      <button onclick="showRecommendations()" class="w-full mt-4 bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-4 rounded-xl shadow transition text-base flex items-center justify-center space-x-2">
-        <span>🔍 ค้นหาผลิตภัณฑ์ที่สามารถแปรรูปได้</span>
+      <!-- หมวดหมู่และปุ่มเลือกวัสดุ -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="wasteGrid">
+        
+        <button onclick="toggleSelect('straw', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🌾</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">ฟางข้าว & แกลบ</div>
+            <div class="text-[10px] text-[#8C8275]">ซิลิกา 15-20% / ตอซัง</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('durian', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🍈</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">เปลือกทุเรียน & ผลหล่น</div>
+            <div class="text-[10px] text-[#8C8275]">โพแทสเซียม / เพกทินสูง</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('palm', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🌴</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">ทะลายปาล์มเปล่า</div>
+            <div class="text-[10px] text-[#8C8275]">เส้นใยเหนียว / ลิกนินสูง</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('coconut', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🥥</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">กะลา & ขุยมะพร้าว</div>
+            <div class="text-[10px] text-[#8C8275]">คาร์บอนสูง / อุ้มน้ำ 8-10 เท่า</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('cassava', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🍠</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">กากมันสำปะหลัง</div>
+            <div class="text-[10px] text-[#8C8275]">แป้งตกค้าง 40-50%</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('sugarcane', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🎋</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">ใบ & ยอดอ้อย</div>
+            <div class="text-[10px] text-[#8C8275]">ความร้อน 3500-4000 kcal</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('tea_coffee', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">☕</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">กากชา & กากกาแฟ</div>
+            <div class="text-[10px] text-[#8C8275]">วัสดุเพาะเชื้อไมซีเลียม</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('eggshell', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🥚</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">เปลือกไข่บด</div>
+            <div class="text-[10px] text-[#8C8275]">แคลเซียมคาร์บอเนต 94-97%</div>
+          </div>
+        </button>
+
+        <button onclick="toggleSelect('leaves_branches', this)" class="waste-btn p-3 border-2 border-[#E6DFD5] bg-[#FAF8F5] rounded-xl text-left hover:border-[#6B705C] transition flex flex-col justify-between h-24">
+          <div class="flex justify-between items-start">
+            <span class="text-2xl">🍂</span>
+            <span class="check-icon hidden text-[#556B2F] font-bold text-xs">✓ เลือก</span>
+          </div>
+          <div>
+            <div class="font-bold text-xs text-[#2E2B27]">กิ่งไม้ & ใบไม้</div>
+            <div class="text-[10px] text-[#8C8275]">ใบตอง ใบสัก กิ่งเงาะ</div>
+          </div>
+        </button>
+
+      </div>
+
+      <button onclick="renderMatches()" class="w-full mt-4 bg-[#6B705C] hover:bg-[#585C4B] text-white font-medium py-3 px-4 rounded-xl shadow transition text-sm flex items-center justify-center space-x-2">
+        <span>🔍 แสดงผลิตภัณฑ์และวิธีแปรรูป</span>
       </button>
     </section>
 
-    <!-- ขั้นตอนที่ 2: แสดงคำแนะนำการแปรรูป -->
-    <section id="resultSection" class="hidden space-y-4">
+    <!-- ส่วนแสดงผลลัพธ์คำแนะนำ -->
+    <section id="resultsWrapper" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <span class="bg-green-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">ขั้นที่ 2</span>
-          <h2 class="text-lg font-bold text-stone-900">ผลิตภัณฑ์และทางเลือกที่คุณทำได้:</h2>
+          <span class="bg-[#B5835A] text-white text-xs font-bold px-2 py-0.5 rounded-full">ขั้นที่ 2</span>
+          <h2 class="text-base font-bold text-[#2E2B27]">แนวทางแปรรูปที่เหมาะสมกับคุณ:</h2>
         </div>
-        <span id="resultCount" class="text-xs bg-stone-200 text-stone-700 font-bold px-2 py-1 rounded-md"></span>
+        <span id="resultCount" class="text-xs bg-[#E6DFD5] text-[#5C554D] font-bold px-2.5 py-1 rounded-full"></span>
       </div>
 
-      <!-- กล่องรายการคำแนะนำ (Render ด้วย JS) -->
-      <div id="cardsContainer" class="space-y-4"></div>
+      <div id="cardsList" class="space-y-4"></div>
     </section>
 
-    <!-- คำเตือนและกฎหมาย -->
-    <section class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm text-xs text-amber-900 space-y-1">
-      <p class="font-bold text-sm">⚠️ การเผาเศษวัสดุในแปลงมีความผิดตามกฎหมาย:</p>
-      <p>• ก่อความเดือดร้อนรำคาญ (พ.ร.บ. สาธารณสุข): จำคุกไม่เกิน 3 เดือน หรือปรับไม่เกิน 25,000 บาท</p>
-      <p>• ก่อเพลิงไหม้เป็นอันตรายแก่ผู้อื่น (ประมวลกฎหมายอาญา ม.220): จำคุกสูงสุด 7 ปี และปรับสูงสุด 140,000 บาท</p>
+    <!-- ข้อบังคับและผลกระทบทางกฎหมาย -->
+    <section class="bg-[#F0EAE1] border-l-4 border-[#B5835A] p-4 rounded-r-xl text-xs text-[#4A443D] space-y-1.5">
+      <p class="font-bold text-sm text-[#8C4A32]">⚖️ กฎหมายควบคุมการเผาเศษวัสดุทางการเกษตรในที่โล่ง:</p>
+      <p>• <b>เหตุรำคาญ (พ.ร.บ. สาธารณสุข ม.25, 74):</b> ฝ่าฝืนคำสั่งเจ้าพนักงาน จำคุกไม่เกิน 3 เดือน หรือปรับไม่เกิน 25,000 บาท</p>
+      <p>• <b>อันตรายต่อบุคคลอื่น (ประมวลกฎหมายอาญา ม.220):</b> จำคุกไม่เกิน 7 ปี และปรับไม่เกิน 140,000 บาท</p>
     </section>
+
   </main>
 
-  <!-- ฐานข้อมูลและสคริปต์การทำงาน -->
   <script>
-    // ฐานข้อมูลแนวทางการแปรรูปจากพารามิเตอร์งานวิจัยจริง
-    const SOLUTIONS_DB = [
+    const APP_DATABASE = [
       {
-        wastes: ['straw'],
+        keys: ['straw'],
         title: 'กระถางเพาะชำย่อยสลายได้จากฟางข้าว',
         icon: '🪴',
-        highlight: 'รับน้ำหนักบรรทุกได้สูงสุด 135.1 กก. (น้ำหนักเบาเพียง 64 กรัม)',
-        income: 'ลดต้นทุนถุงเพาะชำพลาสติก นำไปปลูกลงดินได้ทั้งกระถาง',
-        difficulty: 'ง่าย (ทำใช้เองในชุมชน)',
+        tag: 'เศรษฐกิจหมุนเวียน (Circular)',
+        param: 'ความยาวเส้นใย 1.5–2.0 ซม. ผสมแป้งเปียก 200 กรัม, กาวธรรมชาติ 300 กรัม ต่อน้ำหนักฟางแห้ง 200 กรัม รับแรงกดทับสูงสุด 135.1 กก. (น้ำหนักกระถาง 64.0 กรัม)',
+        benefit: 'ทดแทนถุงดำพลาสติก สามารถขุดหลุมฝังลงดินได้ทันทีโดยไม่ต้องถอดกระถาง รากพืชแทงผ่านได้ดี',
+        difficulty: 'ง่าย (ชุมชนผลิตเองได้)',
         steps: [
-          'ตัดฟางข้าวแห้งให้มีความยาวช่วง 1.5 - 2.0 ซม. (ให้โครงสร้างเส้นใยประสานตัวแข็งแรงสูงสุด)',
-          'ผสมฟางข้าวแห้ง 200 กรัม กับ แป้งเปียก 200 กรัม, กาวธรรมชาติ 300 กรัม และน้ำ 100 มล.',
-          'คลุกเคล้าให้เข้ากันแล้วอัดลงในแบบพิมพ์กระถางพลาสติก',
-          'ผึ่งแดดหรืออบให้แห้งสนิท จะได้กระถางเส้นใยธรรมชาติที่มีรูระบายอากาศดี รากพืชชอนไชง่าย'
+          'สับฟางข้าวแห้งให้มีความยาว 1.5 - 2.0 ซม. (ช่วยให้การส่งถ่ายแรงระหว่างเส้นใยทำได้สูงสุด)',
+          'ผสมฟางข้าว 200 กรัม กับแป้งเปียก 200 กรัม กาวธรรมชาติ 300 กรัม และน้ำ 100 มล.',
+          'คลุกเคล้าให้สารประสานเคลือบเส้นใยอย่างสม่ำเสมอ แล้วอัดลงในแบบพิมพ์กระถางพลาสติก',
+          'ผึ่งแดดหรืออบให้แห้งสนิท จะได้กระถางที่มีน้ำหนักเบาและแข็งแรงสูง'
         ]
       },
       {
-        wastes: ['straw', 'leaves_branches'],
-        title: 'จาน/ชามกระดาษฟางข้าวเคลือบใบไม้ธรรมชาติ',
+        keys: ['straw', 'leaves_branches'],
+        title: 'ภาชนะจานชามฟางข้าวปิดผิวใบไม้ธรรมชาติ',
         icon: '🍽️',
-        highlight: 'ทนความชื้น ใส่น้ำทิ้งไว้ได้นานเกิน 14 วัน ไม่รั่วซึม',
-        income: 'ทดแทนภาชนะพลาสติก/โฟม ในงานบุญและร้านอาหารชุมชน',
-        difficulty: 'ปานกลาง (ใช้แม่พิมพ์ความร้อน)',
+        tag: 'เศรษฐกิจสีเขียว (Green)',
+        param: 'แม่พิมพ์บน 180–190°C, แม่พิมพ์ล่าง 190–200°C ผิวเรียบ คงรูป ใส่น้ำได้นานเกิน 14 วัน',
+        benefit: 'ทดแทนกล่องโฟมและจานพลาสติกในงานบุญประเพณีและร้านอาหารท้องถิ่น',
+        difficulty: 'ปานกลาง (ใช้เครื่องอัดความร้อน)',
         steps: [
-          'นำฟางข้าวมาต้มและปั่นขึ้นรูปเป็นเยื่อกระดาษ',
-          'นำใบไม้ในท้องถิ่น (ใบตอง, ใบสัก) มาเป็นวัสดุปิดผิวหน้า-หลัง',
-          'อัดขึ้นรูปด้วยแม่พิมพ์ความร้อน: แม่พิมพ์บน 180–190°C และแม่พิมพ์ล่าง 190–200°C',
-          'ได้ภาชนะผิวเรียบ ทนทาน สวยงามตามลายธรรมชาติของใบไม้'
+          'นำฟางข้าวต้มและตีขึ้นรูปเป็นเยื่อกระดาษแผ่นบาง',
+          'วางประกบด้วยวัสดุใบไม้ท้องถิ่น (เช่น ใบตองสด, ใบสักแห้ง) ทั้งสองด้าน',
+          'นำเข้าเครื่องอัดแม่พิมพ์ความร้อนบน 180–190°C และล่าง 190–200°C',
+          'ตัดแต่งขอบภาชนะให้เรียบร้อย ได้จานชามลวดลายธรรมชาติที่ทนทาน'
         ]
       },
       {
-        wastes: ['straw'],
+        keys: ['straw', 'cassava'],
         title: 'การเพาะเห็ดฟางกองเตี้ย / เพาะในตะกร้า',
         icon: '🍄',
-        highlight: 'สร้างรายได้เสริมเฉลี่ย 2,462 – 3,000 บาท/เดือน ต่อครัวเรือน',
-        income: 'ใช้เวลาเพาะสั้น เก็บผลผลิตขายได้เร็ว',
-        difficulty: 'ง่าย',
+        tag: 'เศรษฐกิจชีวภาพ (Bio)',
+        param: 'ใช้ฟางข้าวร่วมกับกากมันสำปะหลัง สร้างรายได้เฉลี่ย 2,462 – 3,000 บาท/เดือน ต่อครัวเรือน',
+        benefit: 'ผลตอบแทนเร็ว รอบการเก็บเกี่ยวสั้น ลดปัญหาการเผาตอซังในนาข้าวได้ 100%',
+        difficulty: 'ง่าย (ใช้อุปกรณ์ท้องถิ่น)',
         steps: [
-          'นำฟางข้าวแห้งแช่น้ำ 1 คืน ให้อุ้มน้ำพอหมาด',
-          'จัดเรียงฟางลงในตะกร้าหรือแปลงกองเตี้ย สลับชั้นกับอาหารเสริม (กากมัน/รำข้าว) และโรยเชื้อเห็ดฟาง',
-          'คลุมพลาสติกเพื่อควบคุมอุณหภูมิและความชื้น รดน้ำรักษาความชื้นรอบแปลง',
-          'เปิดรับแสงและระบายอากาศเมื่อเส้นใยเดินเต็ม เพื่อกระตุ้นการออกดอกเห็ด'
+          'แช่ฟางข้าวในน้ำสะอาด 1 คืน ให้อุ้มน้ำพอชื้น',
+          'เรียงฟางข้าวลงในตะกร้าหรือแปลงเพาะ สลับกับกากมันสำปะหลังและโรยเชื้อเห็ดฟางเป็นชั้นๆ',
+          'คลุมด้วยพลาสติกและสแลนบังแดดเพื่อคุมความชื้นและอุณหภูมิ',
+          'เปิดระบายอากาศเล็กน้อยเมื่อเส้นใยเจริญเต็มที่เพื่อกระตุ้นการติดดอกเห็ด'
         ]
       },
       {
-        wastes: ['durian'],
-        title: 'ปุ๋ยอินทรีย์คุณภาพสูงจากเปลือกทุเรียน (สูตร พด.1 / มูลไส้เดือน)',
+        keys: ['durian'],
+        title: 'ปุ๋ยอินทรีย์คุณภาพสูงจากเปลือกทุเรียน (พด.1 / ไส้เดือนดิน)',
         icon: '🌱',
-        highlight: 'ดัชนีการงอกของพืชสูงถึง 90% และอุดมด้วยโพแทสเซียมธรรมชาติ',
-        income: 'ลดค่าปุ๋ยเคมีในสวน และอัดเม็ดจำหน่ายเชิงพาณิชย์ได้',
-        difficulty: 'ง่าย (จัดการ ณ แหล่งผลิต)',
+        tag: 'เศรษฐกิจหมุนเวียน (Circular)',
+        param: 'เปลือกทุเรียนมีความชื้น 84.6% อุดมด้วยโพแทสเซียม ดัชนีการงอกของเมล็ดพืชสูงถึง 90%',
+        benefit: 'ลดต้นทุนการซื้อปุ๋ยเคมีบำรุงต้นทุเรียน และสามารถผลิตอัดเม็ดจำหน่ายในชุมชนได้',
+        difficulty: 'ง่าย (จัดการ ณ สวน)',
         steps: [
-          'รวบรวมเปลือกทุเรียนและเศษขยะในสวน นำมาสับหรือบดหยาบเพื่อลดขนาด',
-          'กองหมักแบบใช้อากาศ เติมสารเร่งซุปเปอร์ พด.1 หรือนำไปเลี้ยงไส้เดือนดิน (Vermicomposting)',
-          'ปรับความชื้นให้เหมาะสม กองหมักจะปรับค่า pH สู่ระดับที่พืชดูดซึมอาหารได้ดี',
-          'เมื่อหมักสมบูรณ์จะได้ปุ๋ยอินทรีย์ร่วนซุย ปราศจากกลิ่น นำไปใส่บำรุงต้นทุเรียนได้ทันที'
+          'รวบรวมเปลือกทุเรียนและเศษกิ่งใบในสวน นำเข้าเครื่องสับย่อยเพื่อลดขนาด',
+          'ตั้งกองหมักแบบใช้อากาศ เติมหัวเชื้อจุลินทรีย์ พด.1 หรือนำไปเป็นอาหารเลี้ยงไส้เดือนดิน',
+          'ดูแลความชื้นให้พอเหมาะ กองหมักจะย่อยสลายและปรับค่า pH เข้าสู่สมดุลที่เป็นกลาง',
+          'ร่อนเอาปุ๋ยอินทรีย์ร่วนซุยไปใส่โคนต้นพืชเพื่อเสริมธาตุอาหารโพแทสเซียม'
         ]
       },
       {
-        wastes: ['durian'],
-        title: 'แปรรูปทุเรียนหล่น / เนื้อตกเกรด เป็นผลิตภัณฑ์ชุมชน',
+        keys: ['durian'],
+        title: 'แปรรูปเนื้อทุเรียนหล่น / ตกเกรด',
         icon: '🍯',
-        highlight: 'เปลี่ยนของเสียจากการร่วงหล่นเป็นเงินก้อน',
-        income: 'สร้างมูลค่าเพิ่มสูงกว่าการขายผลสดตกเกรดหลายเท่า',
+        tag: 'เศรษฐกิจชีวภาพ (Bio)',
+        param: 'สกัดเนื้อทุเรียนร่วงหล่นแต่เนื้อยังดี นำมาสร้างมูลค่าเพิ่มทางการตลาด',
+        benefit: 'ตัดวงจรของเสียเน่าเสียในสวน สร้างรายได้เสริมให้กลุ่มวิสาหกิจชุมชน',
         difficulty: 'ง่าย',
         steps: [
-          'คัดแยกผลทุเรียนที่หล่นแต่คุณภาพเนื้อยังดี ออกจากผลที่เน่าเสีย',
-          'นำเนื้อมาแปรรูปเป็น ทุเรียนกวน, แยมทุเรียน, เยลลี่ หรืออบแห้ง',
-          'บรรจุหีบห่อสะอาด ติดฉลากวิสาหกิจชุมชนจำหน่ายเป็นของฝาก'
+          'คัดแยกผลทุเรียนที่หล่นจากต้น ตรวจสอบคุณภาพเนื้อส่วนที่ไม่เน่าเสีย',
+          'นำเนื้อทุเรียนมากวน ทำแยม เยลลี่ หรืออบแห้ง',
+          'บรรจุใส่บรรจุภัณฑ์มาตรฐานเพื่อส่งจำหน่ายเป็นของฝากประจำถิ่น'
         ]
       },
       {
-        wastes: ['tea_coffee', 'eggshell'],
-        title: 'โฟมชีวภาพไมซีเลียมเห็ด (กันกระแทก/ฉนวน)',
+        keys: ['tea_coffee', 'eggshell'],
+        title: 'โฟมชีวภาพไมซีเลียมเห็ด (Bio-Foam ฉนวน & บรรจุภัณฑ์)',
         icon: '📦',
-        highlight: 'ทนแรงอัด 193–222 kPa น้ำหนักเบา ย่อยสลายได้ 100%',
-        income: 'ทดแทนโฟมกล่องพลาสติกและใช้เป็นแผ่นกันความร้อน',
-        difficulty: 'ปานกลาง (ต้องควบคุมความสะอาด)',
+        tag: 'เศรษฐกิจสีเขียว (Green)',
+        param: 'กากชาผสมเปลือกไข่บด 10% + หัวเชื้อเห็ด 25% ปรับ pH สู่ 6.59 บ่ม 30–33 วัน ทนแรงอัดสูงสุด 193–222 kPa',
+        benefit: 'ทดแทนโฟมโพลีสไตรีน เป็นฉนวนกันความร้อน-เสียง และย่อยสลายได้ในดิน 100%',
+        difficulty: 'ปานกลาง (เน้นความสะอาด)',
         steps: [
-          'นำกากชาหรือกากกาแฟ ผสมเปลือกไข่บด 10% (เพื่อปรับค่า pH จากกรด 5.56 สู่ 6.59 ซึ่งเหมาะแก่การเติบโต)',
-          'นึ่งฆ่าเชื้อวัสดุรองรับ แล้วผสมหัวเชื้อเห็ดนางรมหรือนางฟ้าภูฏาน 25% โดยน้ำหนัก',
-          'อัดลงแม่พิมพ์ บ่มที่อุณหภูมิ 25–30°C ความชื้น 70% เป็นเวลา 30–33 วัน จนเส้นใยไมซีเลียมสีขาวขึ้นคลุมแน่น',
-          'นำออกจากพิมพ์ไปอบแห้งที่ 65°C นาน 48 ชม. เพื่อหยุดการเจริญเติบโต ได้โฟมชีวภาพแข็งแรง'
+          'นำกากชา/กากกาแฟแห้ง ผสมกับเปลือกไข่บด 10% เพื่อปรับสมดุลความเป็นกรด-ด่าง',
+          'นึ่งฆ่าเชื้อที่ 121°C นาน 20 นาที ทิ้งให้เย็น แล้วคลุกผสมหัวเชื้อเห็ดนางรม/นางฟ้า 25%',
+          'อัดลงแม่พิมพ์ บ่มในที่มืดอุณหภูมิ 25–30°C นาน 30–33 วัน จนเส้นใยไมซีเลียมสีขาวปกคลุมหนาแน่น',
+          'นำออกจากพิมพ์ไปอบแห้งที่ 65°C นาน 48 ชม. เพื่อหยุดการโตและเพิ่มความแข็งแรง'
         ]
       },
       {
-        wastes: ['sugarcane_corn', 'straw', 'leaves_branches'],
-        title: 'การห่มดินและไถกลบตอซังฟื้นฟูดิน',
-        icon: '🚜',
-        highlight: 'เพิ่มอินทรียวัตถุและความชื้นในดิน ตัดวงจร PM 2.5',
-        income: 'ประหยัดค่าน้ำ ประหยัดค่าปุ๋ยเคมีในรอบการปลูกถัดไป',
-        difficulty: 'ง่ายที่สุด',
-        steps: [
-          'หลีกเลี่ยงการจุดไฟเผาแปลงโดยเด็ดขาด เพื่อรักษาสัตว์หน้าดินและจุลินทรีย์',
-          'นำเศษใบอ้อย ซังข้าวโพด หรือฟางข้าว มาคลุมรอบโคนต้นไม้ (ห่มดิน) เพื่อรักษาความชื้น',
-          'หรือใช้รถไถทำการไถกลบตอซังร่วมกับการราดน้ำหมักชีวภาพ เพื่อให้ย่อยสลายเป็นปุ๋ยในดิน'
-        ]
-      },
-      {
-        wastes: ['leaves_branches'],
-        title: 'ถ่านไบโอชาร์ (Biochar) ปรับปรุงดิน',
+        keys: ['coconut', 'leaves_branches'],
+        title: 'ถ่านกัมมันต์ & ถ่านไบโอชาร์ (Biochar) กักเก็บคาร์บอน',
         icon: '🔥',
-        highlight: 'กักเก็บคาร์บอนในดิน ดูดซับปุ๋ยและน้ำได้ดีเยี่ยม',
-        income: 'ใช้เป็นเชื้อเพลิงไร้ควันในครัวเรือน หรือผสมดินปลูกขาย',
-        difficulty: 'ปานกลาง',
+        tag: 'เศรษฐกิจหมุนเวียน (Circular)',
+        param: 'กะลามะพร้าวมีคาร์บอนคงที่ >70% ขุยมะพร้าวอุ้มน้ำ 8–10 เท่า ช่วยปรับปรุงดินและดูดซับธาตุอาหาร',
+        benefit: 'ใช้ทำเชื้อเพลิงไร้ควัน, สารกรองน้ำ หรือผสมดินปลูกพืชเพื่อลดความถี่ในการรดน้ำ',
+        difficulty: 'ปานกลาง (ใช้เตาเผาควบคุมอากาศ)',
         steps: [
-          'รวบรวมกิ่งไม้จากการตัดแต่งทรงพุ่ม (เช่น กิ่งเงาะ, กิ่งทุเรียน) นำมาตากให้แห้ง',
-          'เผาในเตาเผาชีวมวลแบบควบคุมอากาศ (ไร้ออกซิเจน) เพื่อลดควันพิษ',
-          'ได้ถ่านชีวภาพรูพรุนสูง นำไปผสมดินปลูกหรือรองก้นหลุมเพื่อช่วยอุ้มน้ำและธาตุอาหาร'
+          'นำกะลามะพร้าวหรือกิ่งไม้ตัดแต่ง (กิ่งเงาะ/กิ่งทุเรียน) มาตากแดดให้แห้งสนิท',
+          'เผาในเตาชีวมวลแบบควบคุมอากาศ (ไพโรไลซิส ไร้ออกซิเจน) เพื่อให้ได้ถ่านคาร์บอนสูง ไร้ควัน',
+          'นำถ่านที่ได้มาทุบเป็นชิ้นเล็ก ผสมลงในดินร่วมกับปุ๋ยหมักเพื่อเป็นแหล่งกักเก็บจุลินทรีย์'
+        ]
+      },
+      {
+        keys: ['palm', 'sugarcane', 'straw'],
+        title: 'เชื้อเพลิงชีวมวลอัดเม็ด & แผ่นฉนวนกันความร้อน',
+        icon: '🏭',
+        tag: 'เศรษฐกิจสีเขียว (Green)',
+        param: 'ใบอ้อยมีค่าความร้อน 3,500–4,000 kcal/kg ทะลายปาล์มเส้นใยเหนียว แกลบมีซิลิกาสูง',
+        benefit: 'รวบรวมส่งจำหน่ายโรงไฟฟ้าชีวมวล หรือทำแผ่นฉนวนมวลเบาลดความร้อนในอาคาร',
+        difficulty: 'ปานกลาง–สูง (วิสาหกิจชุมชน/รวมกลุ่ม)',
+        steps: [
+          'รวบรวมเศษใบอ้อย ทะลายปาล์ม หรือฟางข้าว เข้าสู่จุดรวบรวมประจำตำบล',
+          'ลดความชื้นและนำเข้าเครื่องบดละเอียด',
+          'อัดเม็ดเป็นเชื้อเพลิงชีวมวล (Pellets) ส่งโรงงานอุตสาหกรรม หรืออัดขึ้นรูปเป็นแผ่นผนังเบา'
         ]
       }
     ];
 
-    let selectedWastes = new Set();
+    let selectedKeys = new Set();
 
-    function toggleWaste(wasteKey, btn) {
-      if (selectedWastes.has(wasteKey)) {
-        selectedWastes.delete(wasteKey);
-        btn.classList.remove('border-green-600', 'bg-green-50', 'text-green-900');
-        btn.classList.add('border-stone-200');
+    function toggleSelect(key, el) {
+      const checkIcon = el.querySelector('.check-icon');
+      if (selectedKeys.has(key)) {
+        selectedKeys.delete(key);
+        el.classList.remove('border-[#556B2F]', 'bg-[#F0EAE1]');
+        el.classList.add('border-[#E6DFD5]', 'bg-[#FAF8F5]');
+        checkIcon.classList.add('hidden');
       } else {
-        selectedWastes.add(wasteKey);
-        btn.classList.remove('border-stone-200');
-        btn.classList.add('border-green-600', 'bg-green-50', 'text-green-900');
+        selectedKeys.add(key);
+        el.classList.remove('border-[#E6DFD5]', 'bg-[#FAF8F5]');
+        el.classList.add('border-[#556B2F]', 'bg-[#F0EAE1]');
+        checkIcon.classList.remove('hidden');
       }
     }
 
-    function showRecommendations() {
-      const container = document.getElementById('cardsContainer');
-      const section = document.getElementById('resultSection');
-      const countBadge = document.getElementById('resultCount');
-      container.innerHTML = '';
+    function renderMatches() {
+      const listContainer = document.getElementById('cardsList');
+      const wrapper = document.getElementById('resultsWrapper');
+      const badge = document.getElementById('resultCount');
+      listContainer.innerHTML = '';
 
-      if (selectedWastes.size === 0) {
-        alert('กรุณากดเลือกวัสดุที่คุณมีอย่างน้อย 1 รายการครับ');
+      if (selectedKeys.size === 0) {
+        alert('กรุณากดเลือกวัสดุที่มีอย่างน้อย 1 อย่างครับ');
         return;
       }
 
-      // กรองรายการที่ตรงกับวัสดุที่เลือก
-      const matched = SOLUTIONS_DB.filter(item => 
-        item.wastes.some(w => selectedWastes.has(w))
+      const matched = APP_DATABASE.filter(item => 
+        item.keys.some(k => selectedKeys.has(k))
       );
 
       if (matched.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white p-6 rounded-2xl text-center border border-stone-200 text-stone-500">
-            ยังไม่พบแนวทางที่ตรงกับชุดวัสดุนี้ กรุณาลองเลือกตัวเลือกอื่นเพิ่มเติม
+        listContainer.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl text-center border border-[#E6DFD5] text-[#8C8275] text-sm">
+            ยังไม่พบแนวทางการแปรรูปสำหรับกลุ่มวัสดุนี้ กรุณาเลือกรายการอื่นเพิ่มเติม
           </div>
         `;
       } else {
         matched.forEach(item => {
-          const stepsHtml = item.steps.map((s, idx) => `
-            <li class="flex items-start space-x-2 text-xs text-stone-700">
-              <span class="bg-green-100 text-green-800 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-              <span>${s}</span>
+          const stepElements = item.steps.map((stepText, idx) => `
+            <li class="flex items-start space-x-2 text-xs text-[#4A443D]">
+              <span class="bg-[#D8E2DC] text-[#334D25] font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0 mt-0.5 text-[10px]">${idx + 1}</span>
+              <span>${stepText}</span>
             </li>
           `).join('');
 
           const card = document.createElement('div');
-          card.className = "bg-white rounded-2xl p-5 shadow border border-stone-200 space-y-3 transition hover:shadow-md";
+          card.className = "bg-white rounded-2xl p-5 shadow-sm border border-[#E6DFD5] space-y-3";
           card.innerHTML = `
             <div class="flex items-start justify-between">
               <div class="flex items-center space-x-3">
-                <span class="text-3xl p-2 bg-stone-100 rounded-xl">${item.icon}</span>
+                <span class="text-3xl p-2 bg-[#FAF8F5] border border-[#E6DFD5] rounded-xl">${item.icon}</span>
                 <div>
-                  <h3 class="font-bold text-base text-stone-900">${item.title}</h3>
-                  <span class="text-xs text-green-700 font-semibold">ความยากง่าย: ${item.difficulty}</span>
+                  <h3 class="font-bold text-sm text-[#2E2B27]">${item.title}</h3>
+                  <div class="flex items-center space-x-2 mt-0.5">
+                    <span class="text-[10px] bg-[#EAE4DC] text-[#6B5E51] font-semibold px-2 py-0.5 rounded">${item.tag}</span>
+                    <span class="text-[10px] text-[#8C8275]">• ความยาก: ${item.difficulty}</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-xs space-y-1 text-green-950">
-              <p><b>✨ จุดเด่นเชิงวิชาการ:</b> ${item.highlight}</p>
-              <p><b>💰 ประโยชน์/รายได้:</b> ${item.income}</p>
+            <div class="bg-[#FAF8F5] border border-[#E6DFD5] rounded-xl p-3 text-xs space-y-1.5">
+              <p class="text-[#334D25]"><b>🔬 พารามิเตอร์จริง/ข้อมูลงานวิจัย:</b> ${item.param}</p>
+              <p class="text-[#B5835A]"><b>💰 ประโยชน์ที่แท้จริง:</b> ${item.benefit}</p>
             </div>
 
-            <div class="space-y-2 pt-1">
-              <p class="text-xs font-bold text-stone-800">ขั้นตอนการแปรรูปอย่างง่าย:</p>
-              <ul class="space-y-1.5">${stepsHtml}</ul>
+            <div class="space-y-1.5 pt-1">
+              <p class="text-xs font-bold text-[#2E2B27]">ขั้นตอนการแปรรูปอย่างง่าย:</p>
+              <ul class="space-y-1.5">${stepElements}</ul>
             </div>
           `;
-          container.appendChild(card);
+          listContainer.appendChild(card);
         });
       }
 
-      countBadge.innerText = `พบ ${matched.length} ทางเลือก`;
-      section.classList.remove('hidden');
-      section.scrollIntoView({ behavior: 'smooth' });
+      badge.innerText = `พบ ${matched.length} แนวทาง`;
+      wrapper.classList.remove('hidden');
+      wrapper.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ลงทะเบียน Service Worker ให้อ่านออฟไลน์ได้
+    // ลงทะเบียน Service Worker เพื่อใช้งานออฟไลน์
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(err => console.log(err));
     }
