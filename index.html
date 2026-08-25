@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือแปรรูปขยะเกษตรสร้างรายได้ (BCG)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#15803d">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans pb-16">
+  <!-- ส่วนหัว -->
+  <header class="bg-green-800 text-white p-5 shadow-lg text-center sticky top-0 z-50">
+    <h1 class="text-2xl font-black tracking-tight">🌱 ผู้ช่วยแปรรูปวัสดุเกษตรสร้างเงิน</h1>
+    <p class="text-sm text-green-100 mt-1">เลือกวัสดุที่คุณมีในแปลง เพื่อดูแนวทางสร้างมูลค่าเพิ่ม (BCG)</p>
+  </header>
+
+  <main class="max-w-2xl mx-auto p-4 space-y-6">
+    <!-- ขั้นตอนที่ 1: แตะเลือกวัสดุที่มี -->
+    <section class="bg-white rounded-2xl p-5 shadow border border-stone-200">
+      <div class="flex items-center space-x-2 mb-3">
+        <span class="bg-green-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">ขั้นที่ 1</span>
+        <h2 class="text-lg font-bold text-stone-900">ในสวน/แปลงของคุณ มีวัสดุอะไรบ้าง? (กดเลือกได้มากกว่า 1 อย่าง)</h2>
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="wasteOptions">
+        <!-- ตัวเลือกวัสดุ -->
+        <button onclick="toggleWaste('straw', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">🌾</span>
+          <span class="font-bold text-sm">ฟางข้าว / ตอซัง</span>
+          <span class="text-xs text-stone-500">หลังฤดูเก็บเกี่ยว</span>
+        </button>
+
+        <button onclick="toggleWaste('durian', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">🍈</span>
+          <span class="font-bold text-sm">เปลือกทุเรียน / ผลหล่น</span>
+          <span class="text-xs text-stone-500">สวนทุเรียน, กิ่งก้าน</span>
+        </button>
+
+        <button onclick="toggleWaste('tea_coffee', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">☕</span>
+          <span class="font-bold text-sm">กากชา / กากกาแฟ</span>
+          <span class="text-xs text-stone-500">ร้านเครื่องดื่ม/ชุมชน</span>
+        </button>
+
+        <button onclick="toggleWaste('eggshell', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">🥚</span>
+          <span class="font-bold text-sm">เปลือกไข่</span>
+          <span class="text-xs text-stone-500">ครัวเรือน/ร้านอาหาร</span>
+        </button>
+
+        <button onclick="toggleWaste('sugarcane_corn', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">🌽</span>
+          <span class="font-bold text-sm">ใบอ้อย / ซังข้าวโพด</span>
+          <span class="text-xs text-stone-500">ไร่อ้อย, ไร่ข้าวโพด</span>
+        </button>
+
+        <button onclick="toggleWaste('leaves_branches', this)" class="waste-btn p-3 border-2 border-stone-200 rounded-xl text-left hover:border-green-600 transition flex flex-col justify-between">
+          <span class="text-2xl mb-1">🍂</span>
+          <span class="font-bold text-sm">ใบไม้ / กิ่งไม้ตัดแต่ง</span>
+          <span class="text-xs text-stone-500">ใบตอง ใบสัก กิ่งเงาะ</span>
+        </button>
+      </div>
+
+      <button onclick="showRecommendations()" class="w-full mt-4 bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-4 rounded-xl shadow transition text-base flex items-center justify-center space-x-2">
+        <span>🔍 ค้นหาผลิตภัณฑ์ที่สามารถแปรรูปได้</span>
+      </button>
+    </section>
+
+    <!-- ขั้นตอนที่ 2: แสดงคำแนะนำการแปรรูป -->
+    <section id="resultSection" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="bg-green-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">ขั้นที่ 2</span>
+          <h2 class="text-lg font-bold text-stone-900">ผลิตภัณฑ์และทางเลือกที่คุณทำได้:</h2>
+        </div>
+        <span id="resultCount" class="text-xs bg-stone-200 text-stone-700 font-bold px-2 py-1 rounded-md"></span>
+      </div>
+
+      <!-- กล่องรายการคำแนะนำ (Render ด้วย JS) -->
+      <div id="cardsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- คำเตือนและกฎหมาย -->
+    <section class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm text-xs text-amber-900 space-y-1">
+      <p class="font-bold text-sm">⚠️ การเผาเศษวัสดุในแปลงมีความผิดตามกฎหมาย:</p>
+      <p>• ก่อความเดือดร้อนรำคาญ (พ.ร.บ. สาธารณสุข): จำคุกไม่เกิน 3 เดือน หรือปรับไม่เกิน 25,000 บาท</p>
+      <p>• ก่อเพลิงไหม้เป็นอันตรายแก่ผู้อื่น (ประมวลกฎหมายอาญา ม.220): จำคุกสูงสุด 7 ปี และปรับสูงสุด 140,000 บาท</p>
+    </section>
+  </main>
+
+  <!-- ฐานข้อมูลและสคริปต์การทำงาน -->
+  <script>
+    // ฐานข้อมูลแนวทางการแปรรูปจากพารามิเตอร์งานวิจัยจริง
+    const SOLUTIONS_DB = [
+      {
+        wastes: ['straw'],
+        title: 'กระถางเพาะชำย่อยสลายได้จากฟางข้าว',
+        icon: '🪴',
+        highlight: 'รับน้ำหนักบรรทุกได้สูงสุด 135.1 กก. (น้ำหนักเบาเพียง 64 กรัม)',
+        income: 'ลดต้นทุนถุงเพาะชำพลาสติก นำไปปลูกลงดินได้ทั้งกระถาง',
+        difficulty: 'ง่าย (ทำใช้เองในชุมชน)',
+        steps: [
+          'ตัดฟางข้าวแห้งให้มีความยาวช่วง 1.5 - 2.0 ซม. (ให้โครงสร้างเส้นใยประสานตัวแข็งแรงสูงสุด)',
+          'ผสมฟางข้าวแห้ง 200 กรัม กับ แป้งเปียก 200 กรัม, กาวธรรมชาติ 300 กรัม และน้ำ 100 มล.',
+          'คลุกเคล้าให้เข้ากันแล้วอัดลงในแบบพิมพ์กระถางพลาสติก',
+          'ผึ่งแดดหรืออบให้แห้งสนิท จะได้กระถางเส้นใยธรรมชาติที่มีรูระบายอากาศดี รากพืชชอนไชง่าย'
+        ]
+      },
+      {
+        wastes: ['straw', 'leaves_branches'],
+        title: 'จาน/ชามกระดาษฟางข้าวเคลือบใบไม้ธรรมชาติ',
+        icon: '🍽️',
+        highlight: 'ทนความชื้น ใส่น้ำทิ้งไว้ได้นานเกิน 14 วัน ไม่รั่วซึม',
+        income: 'ทดแทนภาชนะพลาสติก/โฟม ในงานบุญและร้านอาหารชุมชน',
+        difficulty: 'ปานกลาง (ใช้แม่พิมพ์ความร้อน)',
+        steps: [
+          'นำฟางข้าวมาต้มและปั่นขึ้นรูปเป็นเยื่อกระดาษ',
+          'นำใบไม้ในท้องถิ่น (ใบตอง, ใบสัก) มาเป็นวัสดุปิดผิวหน้า-หลัง',
+          'อัดขึ้นรูปด้วยแม่พิมพ์ความร้อน: แม่พิมพ์บน 180–190°C และแม่พิมพ์ล่าง 190–200°C',
+          'ได้ภาชนะผิวเรียบ ทนทาน สวยงามตามลายธรรมชาติของใบไม้'
+        ]
+      },
+      {
+        wastes: ['straw'],
+        title: 'การเพาะเห็ดฟางกองเตี้ย / เพาะในตะกร้า',
+        icon: '🍄',
+        highlight: 'สร้างรายได้เสริมเฉลี่ย 2,462 – 3,000 บาท/เดือน ต่อครัวเรือน',
+        income: 'ใช้เวลาเพาะสั้น เก็บผลผลิตขายได้เร็ว',
+        difficulty: 'ง่าย',
+        steps: [
+          'นำฟางข้าวแห้งแช่น้ำ 1 คืน ให้อุ้มน้ำพอหมาด',
+          'จัดเรียงฟางลงในตะกร้าหรือแปลงกองเตี้ย สลับชั้นกับอาหารเสริม (กากมัน/รำข้าว) และโรยเชื้อเห็ดฟาง',
+          'คลุมพลาสติกเพื่อควบคุมอุณหภูมิและความชื้น รดน้ำรักษาความชื้นรอบแปลง',
+          'เปิดรับแสงและระบายอากาศเมื่อเส้นใยเดินเต็ม เพื่อกระตุ้นการออกดอกเห็ด'
+        ]
+      },
+      {
+        wastes: ['durian'],
+        title: 'ปุ๋ยอินทรีย์คุณภาพสูงจากเปลือกทุเรียน (สูตร พด.1 / มูลไส้เดือน)',
+        icon: '🌱',
+        highlight: 'ดัชนีการงอกของพืชสูงถึง 90% และอุดมด้วยโพแทสเซียมธรรมชาติ',
+        income: 'ลดค่าปุ๋ยเคมีในสวน และอัดเม็ดจำหน่ายเชิงพาณิชย์ได้',
+        difficulty: 'ง่าย (จัดการ ณ แหล่งผลิต)',
+        steps: [
+          'รวบรวมเปลือกทุเรียนและเศษขยะในสวน นำมาสับหรือบดหยาบเพื่อลดขนาด',
+          'กองหมักแบบใช้อากาศ เติมสารเร่งซุปเปอร์ พด.1 หรือนำไปเลี้ยงไส้เดือนดิน (Vermicomposting)',
+          'ปรับความชื้นให้เหมาะสม กองหมักจะปรับค่า pH สู่ระดับที่พืชดูดซึมอาหารได้ดี',
+          'เมื่อหมักสมบูรณ์จะได้ปุ๋ยอินทรีย์ร่วนซุย ปราศจากกลิ่น นำไปใส่บำรุงต้นทุเรียนได้ทันที'
+        ]
+      },
+      {
+        wastes: ['durian'],
+        title: 'แปรรูปทุเรียนหล่น / เนื้อตกเกรด เป็นผลิตภัณฑ์ชุมชน',
+        icon: '🍯',
+        highlight: 'เปลี่ยนของเสียจากการร่วงหล่นเป็นเงินก้อน',
+        income: 'สร้างมูลค่าเพิ่มสูงกว่าการขายผลสดตกเกรดหลายเท่า',
+        difficulty: 'ง่าย',
+        steps: [
+          'คัดแยกผลทุเรียนที่หล่นแต่คุณภาพเนื้อยังดี ออกจากผลที่เน่าเสีย',
+          'นำเนื้อมาแปรรูปเป็น ทุเรียนกวน, แยมทุเรียน, เยลลี่ หรืออบแห้ง',
+          'บรรจุหีบห่อสะอาด ติดฉลากวิสาหกิจชุมชนจำหน่ายเป็นของฝาก'
+        ]
+      },
+      {
+        wastes: ['tea_coffee', 'eggshell'],
+        title: 'โฟมชีวภาพไมซีเลียมเห็ด (กันกระแทก/ฉนวน)',
+        icon: '📦',
+        highlight: 'ทนแรงอัด 193–222 kPa น้ำหนักเบา ย่อยสลายได้ 100%',
+        income: 'ทดแทนโฟมกล่องพลาสติกและใช้เป็นแผ่นกันความร้อน',
+        difficulty: 'ปานกลาง (ต้องควบคุมความสะอาด)',
+        steps: [
+          'นำกากชาหรือกากกาแฟ ผสมเปลือกไข่บด 10% (เพื่อปรับค่า pH จากกรด 5.56 สู่ 6.59 ซึ่งเหมาะแก่การเติบโต)',
+          'นึ่งฆ่าเชื้อวัสดุรองรับ แล้วผสมหัวเชื้อเห็ดนางรมหรือนางฟ้าภูฏาน 25% โดยน้ำหนัก',
+          'อัดลงแม่พิมพ์ บ่มที่อุณหภูมิ 25–30°C ความชื้น 70% เป็นเวลา 30–33 วัน จนเส้นใยไมซีเลียมสีขาวขึ้นคลุมแน่น',
+          'นำออกจากพิมพ์ไปอบแห้งที่ 65°C นาน 48 ชม. เพื่อหยุดการเจริญเติบโต ได้โฟมชีวภาพแข็งแรง'
+        ]
+      },
+      {
+        wastes: ['sugarcane_corn', 'straw', 'leaves_branches'],
+        title: 'การห่มดินและไถกลบตอซังฟื้นฟูดิน',
+        icon: '🚜',
+        highlight: 'เพิ่มอินทรียวัตถุและความชื้นในดิน ตัดวงจร PM 2.5',
+        income: 'ประหยัดค่าน้ำ ประหยัดค่าปุ๋ยเคมีในรอบการปลูกถัดไป',
+        difficulty: 'ง่ายที่สุด',
+        steps: [
+          'หลีกเลี่ยงการจุดไฟเผาแปลงโดยเด็ดขาด เพื่อรักษาสัตว์หน้าดินและจุลินทรีย์',
+          'นำเศษใบอ้อย ซังข้าวโพด หรือฟางข้าว มาคลุมรอบโคนต้นไม้ (ห่มดิน) เพื่อรักษาความชื้น',
+          'หรือใช้รถไถทำการไถกลบตอซังร่วมกับการราดน้ำหมักชีวภาพ เพื่อให้ย่อยสลายเป็นปุ๋ยในดิน'
+        ]
+      },
+      {
+        wastes: ['leaves_branches'],
+        title: 'ถ่านไบโอชาร์ (Biochar) ปรับปรุงดิน',
+        icon: '🔥',
+        highlight: 'กักเก็บคาร์บอนในดิน ดูดซับปุ๋ยและน้ำได้ดีเยี่ยม',
+        income: 'ใช้เป็นเชื้อเพลิงไร้ควันในครัวเรือน หรือผสมดินปลูกขาย',
+        difficulty: 'ปานกลาง',
+        steps: [
+          'รวบรวมกิ่งไม้จากการตัดแต่งทรงพุ่ม (เช่น กิ่งเงาะ, กิ่งทุเรียน) นำมาตากให้แห้ง',
+          'เผาในเตาเผาชีวมวลแบบควบคุมอากาศ (ไร้ออกซิเจน) เพื่อลดควันพิษ',
+          'ได้ถ่านชีวภาพรูพรุนสูง นำไปผสมดินปลูกหรือรองก้นหลุมเพื่อช่วยอุ้มน้ำและธาตุอาหาร'
+        ]
+      }
+    ];
+
+    let selectedWastes = new Set();
+
+    function toggleWaste(wasteKey, btn) {
+      if (selectedWastes.has(wasteKey)) {
+        selectedWastes.delete(wasteKey);
+        btn.classList.remove('border-green-600', 'bg-green-50', 'text-green-900');
+        btn.classList.add('border-stone-200');
+      } else {
+        selectedWastes.add(wasteKey);
+        btn.classList.remove('border-stone-200');
+        btn.classList.add('border-green-600', 'bg-green-50', 'text-green-900');
+      }
+    }
+
+    function showRecommendations() {
+      const container = document.getElementById('cardsContainer');
+      const section = document.getElementById('resultSection');
+      const countBadge = document.getElementById('resultCount');
+      container.innerHTML = '';
+
+      if (selectedWastes.size === 0) {
+        alert('กรุณากดเลือกวัสดุที่คุณมีอย่างน้อย 1 รายการครับ');
+        return;
+      }
+
+      // กรองรายการที่ตรงกับวัสดุที่เลือก
+      const matched = SOLUTIONS_DB.filter(item => 
+        item.wastes.some(w => selectedWastes.has(w))
+      );
+
+      if (matched.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl text-center border border-stone-200 text-stone-500">
+            ยังไม่พบแนวทางที่ตรงกับชุดวัสดุนี้ กรุณาลองเลือกตัวเลือกอื่นเพิ่มเติม
+          </div>
+        `;
+      } else {
+        matched.forEach(item => {
+          const stepsHtml = item.steps.map((s, idx) => `
+            <li class="flex items-start space-x-2 text-xs text-stone-700">
+              <span class="bg-green-100 text-green-800 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span>${s}</span>
+            </li>
+          `).join('');
+
+          const card = document.createElement('div');
+          card.className = "bg-white rounded-2xl p-5 shadow border border-stone-200 space-y-3 transition hover:shadow-md";
+          card.innerHTML = `
+            <div class="flex items-start justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl p-2 bg-stone-100 rounded-xl">${item.icon}</span>
+                <div>
+                  <h3 class="font-bold text-base text-stone-900">${item.title}</h3>
+                  <span class="text-xs text-green-700 font-semibold">ความยากง่าย: ${item.difficulty}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-xs space-y-1 text-green-950">
+              <p><b>✨ จุดเด่นเชิงวิชาการ:</b> ${item.highlight}</p>
+              <p><b>💰 ประโยชน์/รายได้:</b> ${item.income}</p>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <p class="text-xs font-bold text-stone-800">ขั้นตอนการแปรรูปอย่างง่าย:</p>
+              <ul class="space-y-1.5">${stepsHtml}</ul>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      countBadge.innerText = `พบ ${matched.length} ทางเลือก`;
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ลงทะเบียน Service Worker ให้อ่านออฟไลน์ได้
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log(err));
+    }
+  </script>
+</body>
+</html>
